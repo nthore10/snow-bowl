@@ -1,9 +1,9 @@
-:root{--sky:#0b3a5e;--ink:#0c2438;--mute:#4a6175;--snow:#fff;--ice:#d8ecf8;--a:#c8102e;--b:#0a7a4b;--live:#d6420b;--big:"Lilita One",Impact,sans-serif}
+:root{--sky:#0b3a5e;--ink:#0c2438;--mute:#3d5468;--snow:#fff;--ice:#d8ecf8;--dusk:#bfdcee;--a:#c8102e;--b:#0a7a4b;--live:#ab2f04;--big:"Lilita One",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--snow);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(#fff clamp(290px,44vw,420px),var(--dusk) 800px);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip}
 header{position:relative;height:clamp(290px,44vw,420px);background:var(--sky);overflow:hidden;text-align:center;color:#fff}
-.scene,#snow{position:absolute;inset:0;width:100%;height:100%}
-#snow{pointer-events:none;z-index:3}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 h1{position:relative;z-index:2;margin:clamp(16px,3vw,30px) 0 0;font:400 clamp(42px,8vw,86px)/1 var(--big);text-shadow:0 4px 0 #062740}
 .week{position:relative;z-index:2;margin:6px 0 0;font-size:18px;font-weight:600}
 .face{position:absolute;z-index:2;inset:auto 0 0;margin:auto;max-width:900px;display:flex;justify-content:space-between;padding:0 5vw}
@@ -12,6 +12,7 @@ h1{position:relative;z-index:2;margin:clamp(16px,3vw,30px) 0 0;font:400 clamp(42
 .man svg{display:block;width:100%;overflow:visible}
 .man .body{transform-origin:50% 100%;transition:transform 1.2s}
 #ball{position:absolute;left:0;top:35%;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:inset -4px -4px 0 #b9d8ea;opacity:0}
+main,footer{position:relative;z-index:2}
 main{max-width:940px;margin:auto;padding:0 12px}
 .score{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 4px 6px}
 .team h2{margin:0;font:400 clamp(20px,4.4vw,34px)/1.05 var(--big)}
@@ -25,15 +26,15 @@ main{max-width:940px;margin:auto;padding:0 12px}
 .truck svg{display:block}
 .odds{display:flex;justify-content:space-between;align-items:baseline;margin:6px 4px 0;color:var(--mute);font-size:15px}
 .odds b{font:400 24px/1 var(--big)}#odds0{color:var(--a)}#odds1{color:var(--b)}
-.note{margin:12px 0;padding:10px 14px;border-radius:10px;background:var(--ice);text-align:center}.note:empty{display:none}
+.note{margin:12px 0;padding:10px 14px;border-radius:10px;background:#fff;text-align:center}.note:empty{display:none}
 #rows{margin-top:16px}
-.row{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch;border-bottom:2px solid var(--ice)}
-.slot{display:grid;place-content:center;background:var(--ice);font-weight:700;font-size:14px;text-align:center}
+.row{display:grid;grid-template-columns:1fr 54px 1fr;align-items:stretch;border-bottom:2px solid #fff}
+.slot{display:grid;place-content:center;background:#fff;font-weight:700;font-size:14px;text-align:center}
 .row:first-child .slot{border-radius:12px 12px 0 0}.row:last-child .slot{border-radius:0 0 12px 12px}
 .p{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:12px 10px}
 .p.t1{grid-template-columns:auto 1fr auto}
 .p.t1 .pic{order:3}.p.t1 .who{order:2;text-align:right}.p.t1 .num{order:1;text-align:left}
-.pic{position:relative;width:60px;height:60px;border-radius:50%;background:var(--ice);overflow:hidden}
+.pic{position:relative;width:60px;height:60px;border-radius:50%;background:#fff;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .pic.logo img{object-fit:contain;padding:8px}
 .who,.num{color:var(--ink)}
@@ -43,7 +44,7 @@ main{max-width:940px;margin:auto;padding:0 12px}
 .live .meta{color:var(--live);font-weight:700}
 .num{text-align:right;font:400 28px/1 var(--big);font-variant-numeric:tabular-nums}
 .num small{display:block;margin-top:4px;font:500 13px/1 Barlow,sans-serif;color:var(--mute)}
-.wait .num span{color:#8198a9}
+.wait .num span{color:#55707f}
 .tag{color:var(--a);font-weight:700}
 .pop{animation:pop 1.6s}
 @keyframes pop{20%{transform:scale(1.35);color:var(--live)}}

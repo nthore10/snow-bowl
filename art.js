@@ -40,7 +40,7 @@ let storm = 0;
 export const blizzard = () => { storm = performance.now() + 7000; };
 export function snowfall(cv) {
   const g = cv.getContext('2d'); let W, H, fl;
-  const size = () => { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; fl = Array.from({ length: Math.min(260, W / 4) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, k: Math.random() * 6 })); };
+  const size = () => { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; fl = Array.from({ length: Math.min(320, W * H / 4500) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1.2 + Math.random() * 3, k: Math.random() * 6 })); };
   const draw = t => {
     const fast = t < storm; g.clearRect(0, 0, W, H); g.fillStyle = '#fff'; g.beginPath();
     for (const f of fl) {
@@ -49,7 +49,7 @@ export function snowfall(cv) {
     }
     g.fill(); if (!calm) requestAnimationFrame(draw);
   };
-  size(); addEventListener('resize', () => { if (cv.clientWidth !== W) { size(); if (calm) draw(0); } }); draw(0);
+  size(); addEventListener('resize', () => { if (cv.clientWidth !== W || cv.clientHeight > H) { size(); if (calm) draw(0); } }); draw(0);
 }
 
 export function throwBall(from) {
