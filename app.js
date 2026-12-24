@@ -103,7 +103,7 @@ async function tick() {
   busy = false; timer = setTimeout(tick, wait * 1000);
 }
 
-scene($('scene')); $('truck').innerHTML = truck; $('week').textContent = 'Week ' + week;
+scene($('scene')); $('truck').innerHTML = truck;
 [0, 1].forEach(i => { $('man' + i).innerHTML = snowman(i, .5); $('man' + i).onclick = () => throwBall(i); });
 snowfall($('snow'));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
