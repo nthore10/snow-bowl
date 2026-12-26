@@ -16,6 +16,8 @@ async function get(url, headers) {
   return r.json();
 }
 
+// ESPN can keep an old projection for a player who has been ruled out.
+const OUT = ['OUT', 'INJURY_RESERVE', 'SUSPENSION'];
 let games = {}, clocks = true;
 async function load() {
   // Player points still show if only the game clocks fail to load.
@@ -29,7 +31,7 @@ async function load() {
     const st = src => raw[id]?.stats?.find(x => x.seasonId === SEASON && x.scoringPeriodId === week && x.statSplitTypeId === 1 && x.statSourceId === src)?.stats;
     const def = slot === 'DEF', game = games[team], real = st(0), started = real && Object.keys(real).length > 0;
     const pre = game?.state === 'pre' && (clocks || !started);
-    return { slot, name, id, team, game, def, pre, pts: pre ? 0 : points(real, SCORING, def), proj: points(st(1), SCORING, def), left: game ? left(game) : started ? 0 : 1, line: pre ? '' : statLine(real, slot), injury: raw[id]?.injuryStatus };
+    return { slot, name, id, team, game, def, pre, pts: pre ? 0 : points(real, SCORING, def), proj: OUT.includes(raw[id]?.injuryStatus) ? 0 : points(st(1), SCORING, def), left: game ? left(game) : started ? 0 : 1, line: pre ? '' : statLine(real, slot), injury: raw[id]?.injuryStatus };
   }));
 }
 
