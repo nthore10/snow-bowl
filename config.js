@@ -11,7 +11,7 @@ export const TEAMS = [
   { name: 'Laddy Luck', lineup: [
     ['QB', 'Justin Herbert', 4038941, 24], ['RB', 'Cam Skattebo', 4696981, 19], ['RB', 'Kyle Juszczyk', 16002, 25],
     ['WR', 'Cooper Kupp', 2977187, 26], ['WR', 'Ladd McConkey', 4612826, 24], ['TE', 'Brock Bowers', 4432665, 13],
-    ['FLEX', 'T.J. Hockenson', 4036133, 16], ['FLEX', 'Michael Mayer', 4429086, 13],
+    ['FLEX', 'T.J. Hockenson', 4036133, 16], ['FLEX', 'Eli Raridon', 4831959, 17],
     ['DEF', 'Browns', -16005, 5], ['K', 'Evan McPherson', 4360234, 4]] },
 ];
 
